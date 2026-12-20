@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" data-build="v25-lite">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0F172A" name="theme-color"/>
+<meta content="Modo Bagunça — seis jogos de festa, com partidas locais e online por QR." name="description"/>
+<title>Modo Bagunça v25 Lite — Jogos de Festa</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="/assets/images/cf65d99fdd23f74e.png"/>
+
+<script>!function(){var root=document.documentElement,ALVO_ESCURO=[22,16,41]
+function ler(){try{return localStorage.getItem("mbg-theme")}catch(e){return null}}function canais(valor){var toks=(valor||"").match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)/g)
+if(!toks)return null
+var i,t,m,p,h,out=[]
+for(i=0;i<toks.length;i++)if("#"===(t=toks[i]).charAt(0)){if(3===(h=t.slice(1)).length&&(h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2]),h.length<6)continue
+out.push([parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1])}else{if(!(m=/rgba?\(([^)]*)\)/.exec(t)))continue
+p=m[1].split(","),out.push([parseFloat(p[0]),parseFloat(p[1]),parseFloat(p[2]),void 0===p[3]?1:parseFloat(p[3])])}return out.length?out:null}function luminancia(valor){var i,v,c=canais(valor),soma=0,n=0
+if(!c)return null
+for(i=0;i<c.length;i++)v=c[i],isFinite(v[0])&&isFinite(v[1])&&isFinite(v[2])&&(!v[3]||v[3]<.15||(soma+=(.299*v[0]+.587*v[1]+.114*v[2])/255,n++))
+return n?soma/n:null}function alfaDe(valor){var c=canais(valor&&valor.indexOf("gradient")>=0?"":valor)
+if(!c)return 1
+var i,a=0
+for(i=0;i<c.length;i++)a=Math.max(a,c[i][3])
+return a}function fundoEscuro(el){for(var cs,l,p=el,vistos=0;p&&p!==root&&vistos<40;){if(vistos++,(cs=getComputedStyle(p)).backgroundColor&&"rgba(0, 0, 0, 0)"!==cs.backgroundColor&&"transparent"!==cs.backgroundColor&&alfaDe(cs.backgroundColor)>=.6)return null===(l=luminancia(cs.backgroundColor))||l<.55
+if(cs.backgroundImage&&"none"!==cs.backgroundImage)return null===(l=luminancia(cs.backgroundImage))||l<.55
+p=p.parentElement}return!0}function escurecer(base){var c=canais(base)
+if(!c||!c.length)return null
+var v=c[0]
+return"rgb("+Math.round(.24*v[0]+.76*ALVO_ESCURO[0])+","+Math.round(.24*v[1]+.76*ALVO_ESCURO[1])+","+Math.round(.24*v[2]+.76*ALVO_ESCURO[2])+")"}function tonalizar(){var i,el,base,alvo,els=document.querySelectorAll('[class*="text-"]')
+for(i=0;i<els.length;i++){if(!(el=els[i]).hasAttribute("data-mbg-base")){if((luminancia(base=getComputedStyle(el).color)||0)<=.6)continue
+el.setAttribute("data-mbg-base",base)}base=el.getAttribute("data-mbg-base"),fundoEscuro(el)?el.style.removeProperty("color"):(alvo=escurecer(base))&&el.style.setProperty("color",alvo,"important")}}function ajustarPaineis(){var i,el,cs,l,lc,els=document.querySelectorAll('[class*="bg-"],[style*="background"]')
+for(i=0;i<els.length;i++)el=els[i],l=null,(cs=getComputedStyle(el)).backgroundColor&&"rgba(0, 0, 0, 0)"!==cs.backgroundColor&&alfaDe(cs.backgroundColor)>=.6?l=luminancia(cs.backgroundColor):cs.backgroundImage&&"none"!==cs.backgroundImage&&(l=luminancia(cs.backgroundImage)),null===l||l>=.55?el.hasAttribute("data-mbg-painel")&&(el.style.removeProperty("color"),el.removeAttribute("data-mbg-painel")):null!==(lc=luminancia(cs.color))&&lc<.6&&(el.style.setProperty("color","#f1f5f9","important"),el.setAttribute("data-mbg-painel",""))}function aplicar(tema){var light="light"===tema
+light?root.setAttribute("data-mbg-theme","light"):root.removeAttribute("data-mbg-theme"),function(light){var b=document.getElementById("btnThemeToggle")
+if(b){b.textContent=light?"🌙":"☀️",b.setAttribute("aria-pressed",light?"true":"false")
+var txt=light?"Mudar para tema escuro":"Mudar para tema claro"
+b.setAttribute("title",txt),b.setAttribute("aria-label",txt)}}(light),light?(tonalizar(),ajustarPaineis(),setTimeout(function(){tonalizar(),ajustarPaineis()},260),setTimeout(function(){tonalizar(),ajustarPaineis()},720)):function(){var i,el,els=document.querySelectorAll("[data-mbg-base],[data-mbg-painel]")
+for(i=0;i<els.length;i++)(el=els[i]).style.removeProperty("color"),el.removeAttribute("data-mbg-base"),el.removeAttribute("data-mbg-painel")}()}aplicar("light"===ler()?"light":"dark"),document.addEventListener("click",function(ev){var alvo=ev.target
+if(alvo&&alvo.closest&&alvo.closest('[data-action="toggle-theme"]')){ev.preventDefault()
+var proximo="light"==("light"===root.getAttribute("data-mbg-theme")?"light":"dark")?"dark":"light"
+!function(v){try{localStorage.setItem("mbg-theme",v)}catch(e){}}(proximo),aplicar(proximo)}},!0),document.addEventListener("DOMContentLoaded",function(){if(aplicar("light"===ler()?"light":"dark"),"undefined"!=typeof MutationObserver){var timer=null
+new MutationObserver(function(){"light"===root.getAttribute("data-mbg-theme")&&(clearTimeout(timer),timer=setTimeout(tonalizar,180))}).observe(document.body,{childList:!0,subtree:!0})}}),window.__mbgTema={aplicar:aplicar,tonalizar:tonalizar,fundoEscuro:fundoEscuro,luminancia:luminancia}}()
+
+</script>
+
+
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Modo Bagunça"/>
+<meta name="theme-color" content="#1a103c"/>
+
+
+
+
+
+
+
+<meta name="mbg-versao" content="v21.1-audit-20261220">
+
+
+
+
+
+
+  <link rel="stylesheet" href="/assets/css/site.v25-6c81a7c45fc0.css" />
+</head>
+<body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
+<noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
+<header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-4 py-3">
+<div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<button aria-label="Voltar ao início" class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center shadow-lg brand-ring font-black text-xl shrink-0" data-action="show-welcome" id="brandLogoBox" type="button"><img alt="Logotipo Modo Bagunça" class="brand-logo-img" src="/assets/images/0f6386aa6e333271.webp" /></button>
+<div class="min-w-0">
+<h1 class="font-black text-lg sm:text-xl tracking-tight leading-none brand-text truncate" id="brandTitle">MODO BAGUNÇA</h1>
+<p class="text-[11px] text-slate-400 font-medium mt-0.5 truncate">A FESTA É AQUI! • 6 jogos • Offline</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 sm:gap-2">
+<span class="hidden sm:inline px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300" id="onlineStatusBadge">⚪ Local</span>
+<span class="hidden px-2 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-[10px] font-black text-indigo-200" id="roomBadge">Sala —</span>
+<button class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition active:scale-95" data-action="open-packages" title="Editor de pacotes" type="button">📚 <span class="hidden sm:inline">Pacotes</span> <span class="bg-indigo-500/20 text-indigo-200 px-1.5 py-0.5 rounded-md text-[10px] font-bold" id="headerWordCount">0</span></button>
+<button class="mbgx-fb" data-action="open-feedback" id="btnFeedback" title="Enviar feedback" type="button" aria-haspopup="dialog">💬 <span class="txt">Feedback</span></button>
+<button class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95" data-action="open-tools" title="Ferramentas" type="button">🧰 <span class="hidden md:inline">Ferramentas</span></button>
+<button class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95" data-action="open-rules" title="Regras" type="button">📖 <span class="hidden md:inline">Regras</span></button>
+<button aria-label="Tela cheia" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition active:scale-95" data-action="mbg-fullscreen" id="btnFullscreenMbg" title="Tela cheia (F)" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
+<button aria-label="Mudar para tema claro" aria-pressed="false" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition active:scale-95" data-action="toggle-theme" id="btnThemeToggle" title="Mudar para tema claro" type="button">☀️</button>
+<button aria-label="Desativar som" aria-pressed="true" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition active:scale-95" data-action="toggle-sound" id="btnSoundToggle" type="button">🔊</button>
+<button class="hidden px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95" data-action="undo" id="btnUndo" title="Desfazer última jogada" type="button">↩️</button>
+<button class="hidden px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 transition active:scale-95" data-action="return-setup" id="btnResetGameTop" title="Nova partida" type="button">⚙️</button>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+<!-- HOME / SELEÇÃO DE JOGO -->
+<section class="space-y-5" id="welcomeScreen">
+<section class="mbg-hero overflow-hidden relative rounded-[2rem] border border-fuchsia-300/30 p-6 sm:p-9 lg:p-12 text-center">
+<div aria-hidden="true" class="mbg-confetti"><span>✦</span><span>🎲</span><span>✎</span><span>🎮</span><span>✧</span></div>
+<div class="relative z-10 max-w-3xl mx-auto">
+<div class="mbg-kicker">🎉 JOGOS DE FESTA • 2–12 JOGADORES • OFFLINE</div><div aria-label="Orientação da tela" class="mbg-layout-switch" role="group"><button aria-pressed="false" class="mbg-layout-option" data-layout-mode="portrait" type="button">📱 Retrato</button><button aria-pressed="false" class="mbg-layout-option" data-layout-mode="tv" type="button">📺 Modo TV</button></div>
+<p class="mbg-hero-sub">A FESTA É AQUI!</p><h2 class="mbg-logo-title"><span>MODO</span><span>BAGUNÇA</span></h2>
+
+
+<button class="mbg-btn mbg-btn-gold mt-6" data-action="open-game-select" type="button"><span>▶</span> JOGAR AGORA <span aria-hidden="true">➜</span></button>
+<div class="flex flex-wrap justify-center gap-2 mt-5"><button class="mbg-btn mbg-btn-purple" data-action="open-packages" type="button">🎁 Pacotes de jogos</button><button class="mbg-btn mbg-btn-green" data-action="open-rules" type="button">❓ Como jogar</button><button class="mbg-btn mbg-btn-blue" data-action="open-tools" type="button">⚙️ Opções</button></div>
+</div>
+</section>
+</section>
+<section class="hidden space-y-5" id="homeScreen">
+<div class="text-center space-y-2 py-2 scroll-mt-24" id="gameSelectAnchor">
+<button class="mbg-btn mbg-btn-glass mb-3" data-action="show-welcome" type="button">← VOLTAR</button><br/>
+<div class="mbg-ribbon"><span>ESCOLHA SEU JOGO!</span></div>
+<h2 class="text-2xl sm:text-3xl font-black text-white">Qual vai ser a brincadeira?</h2>
+<p class="text-sm text-violet-200/75 max-w-2xl mx-auto">Escolha um jogo e chame a turma.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<button class="game-card game-card-action game-card--blue group text-left bg-slate-900 hover:bg-slate-800/90 border-2 border-slate-800 hover:border-pink-500/60 rounded-3xl p-5 sm:p-6 transition shadow-xl" data-action="pick-game" data-game="telestrations" type="button">
+<div class="game-art"><img alt="Amigos rindo e passando um caderno com desenhos" decoding="async" loading="lazy" src="/assets/images/da656609ac7830b2.webp"/></div>
+<div class="flex items-center gap-2 mb-1"><h3 class="text-xl font-black text-white">Tele-Rabisco</h3><span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-black">CAOS CRIATIVO</span></div>
+<p class="text-xs text-slate-400 leading-relaxed">Escreva, desenhe e passe adiante. No fim, compare a palavra inicial com o desenho final — prepare-se para as reviravoltas.</p>
+<div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">2 a 8 jogadores</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Canvas + revele</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Modo papel</span>
+</div>
+<div class="mt-4 text-xs font-extrabold text-pink-300 group-hover:text-pink-200">JOGAR →</div>
+</button>
+<button class="game-card game-card-action game-card--gold group text-left bg-slate-900 hover:bg-slate-800/90 border-2 border-slate-800 hover:border-amber-500/60 rounded-3xl p-5 sm:p-6 transition shadow-xl" data-action="pick-game" data-game="pato" type="button">
+<div class="game-art"><img alt="Papagaio verde fingindo ser pato com disfarce amarelo e bico laranja" decoding="async" loading="lazy" src="/assets/images/ba17b0834df5d03e.webp"/></div><div class="flex items-center gap-2 mb-1"><h3 class="text-xl font-black text-white">Nem a Pato</h3><span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black">PALPITES</span></div>
+<p class="text-xs text-slate-400 leading-relaxed">Todo mundo tenta chegar perto da resposta. Aposte seu palpite — mas cuidado para não passar do ponto e ouvir: Nem a Pato!</p>
+<div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300"><span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700" data-pato-bank>819 perguntas</span><span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">2 modos</span><span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Offline + QR online</span></div>
+<div class="mt-4 text-xs font-extrabold text-amber-300 group-hover:text-amber-200">JOGAR →</div>
+</button>
+<button class="game-card game-card-action game-card--purple group text-left bg-slate-900 hover:bg-slate-800/90 border-2 border-slate-800 hover:border-emerald-500/60 rounded-3xl p-5 sm:p-6 transition shadow-xl" data-action="pick-game" data-game="concept" type="button">
+<div class="game-art"><img alt="Amigos tentando adivinhar uma palavra por ícones coloridos" decoding="async" loading="lazy" src="/assets/images/0d755fcaebda8601.webp"/></div>
+<div class="flex items-center gap-2 mb-1"><h3 class="text-xl font-black text-white">Conceito</h3><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black">DEDUÇÃO</span></div>
+<p class="text-xs text-slate-400 leading-relaxed">Dê pistas só com ícones e cores. Sua equipe consegue descobrir a palavra sem uma única fala?</p>
+<div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">60 ícones</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">5 cores de pistas</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Coop + equipes</span>
+</div>
+<div class="mt-4 text-xs font-extrabold text-emerald-300 group-hover:text-emerald-200">JOGAR →</div>
+</button>
+<button class="game-card game-card-action game-card--orange group text-left bg-slate-900 hover:bg-slate-800/90 border-2 border-slate-800 hover:border-indigo-500/60 rounded-3xl p-5 sm:p-6 transition shadow-xl" data-action="pick-game" data-game="mimicos" type="button">
+<div class="game-art"><img alt="Grupo de amigos fazendo mímica em uma festa" decoding="async" loading="lazy" src="/assets/images/cf33af0de810d882.webp"/></div>
+<div class="flex items-center gap-2 mb-1"><h3 class="text-xl font-black text-white">Imagem e Ação</h3><span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-black">CLÁSSICO</span></div>
+<p class="text-xs text-slate-400 leading-relaxed">Faça a mímica, role os dados e avance no tabuleiro. Acertou? Sua equipe ganha terreno.</p>
+<div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Até 6 equipes</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Tabuleiro 24/36/48</span>
+<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Modos e perfis</span>
+</div>
+<div class="mt-4 text-xs font-extrabold text-indigo-300 group-hover:text-indigo-200">JOGAR →</div>
+</button>
+<button class="game-card game-card-action game-card--purple group text-left bg-slate-900 border-2 border-slate-800 rounded-3xl p-5 sm:p-6 transition shadow-xl" data-action="spy-open" type="button"><div class="game-art"><img alt="Papagaio detetive de fedora inclinado e sobretudo, com amigos desconfiados em jogo de blefe" decoding="async" loading="lazy" src="/assets/images/65db474f4dd13982.webp"/></div><div class="flex items-center gap-2 mb-1"><h3 class="text-xl font-black text-white">Pato Espião</h3><span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-black">BLEFE</span></div><p class="text-xs text-slate-400 leading-relaxed">Uma pessoa não sabe a palavra secreta. Façam perguntas, descubram quem está blefando e votem.</p><div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300"><span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">3–10 jogadores</span><span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700">Offline • local</span></div><div class="mt-4 text-xs font-extrabold text-fuchsia-300">JOGAR →</div></button>
+</div>
+<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+<div class="text-xs text-slate-400"><strong class="text-slate-200">Já está no meio de uma partida?</strong> Escolha o jogo acima para configurar uma nova ou use as Ferramentas para carregar um JSON salvo.</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-tools" type="button">🧰 Ferramentas</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-rules" type="button">📖 Regras</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-online" type="button">📡 Modo TV</button>
+</div>
+</div>
+</section>
+<section class="hidden space-y-5 max-w-3xl mx-auto w-full" id="spyScreen"><div class="flex items-center justify-between"><button class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold" data-action="spy-home" type="button">← Jogos</button><h2 class="text-2xl font-black">🕵️ Pato Espião</h2><span></span></div><div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4" id="spySetup"><p class="text-slate-300">Cadastre de 3 a 10 jogadores. Passe o aparelho: cada pessoa vê seu papel em segredo.</p><label class="block text-sm font-bold">Nomes (um por linha)<textarea class="mt-2 w-full rounded-xl bg-slate-800 border border-slate-600 p-3" id="spyNames" placeholder="Ana
+Beto
+Caio" rows="5"></textarea></label><label class="block text-sm font-bold">Quantidade de espiões<select class="ml-2 rounded-lg bg-slate-800 border border-slate-600 p-2" id="spyCount"><option value="1">1</option><option value="2">2</option></select></label><button type="button" class="w-full rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 p-3 font-black" data-action="spy-deal">DISTRIBUIR PAPÉIS</button></div><div class="hidden bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4" id="spyPlay"><p class="text-center text-cyan-200 font-bold" id="spyProgress"></p><div class="text-center" id="spyReveal"><button type="button" class="rounded-xl bg-cyan-600 p-4 font-black" data-action="spy-reveal">VER MEU PAPEL</button></div><div class="hidden space-y-3" id="spyVote"><p class="text-center text-slate-200">Conversem e votem. Escolham quem acham que é o espião:</p><div class="grid sm:grid-cols-2 gap-2" id="spyCandidates"></div></div><div class="hidden text-center space-y-3" id="spyResult"></div></div></section>
+<section class="hidden space-y-5" id="tutorialScreen">
+<div class="mbg-screen-top"><button class="mbg-btn mbg-btn-glass" data-action="tutorial-back" type="button">← VOLTAR</button><div class="text-center"><div class="mbg-brand-mini">MODO BAGUNÇA</div><h2 class="text-xl sm:text-3xl font-black text-white" id="tutorialTitle">COMO JOGAR</h2></div><span class="mbg-pill">👥 2–12 JOGADORES</span></div>
+<div class="mbg-tutorial-head"><div class="mbg-ribbon"><span id="tutorialRibbon">COMO JOGAR</span></div><p class="text-center text-violet-100 text-base sm:text-lg mt-3" id="tutorialSummary"></p></div>
+<div class="mbg-steps" id="tutorialSteps"></div>
+<div class="mbg-tutorial-footer"><div class="mbg-meta" id="tutorialMeta">⏱️ Rodadas rápidas • 🎮 Offline</div><div class="text-2xl hidden md:block">🦆🎉</div><button class="mbg-btn mbg-btn-gold mbg-start" data-action="tutorial-continue" type="button">COMEÇAR JOGO! <span>▶</span></button><div class="text-sm font-bold text-amber-100" id="tutorialMascot">Preparem-se pra bagunça!</div></div>
+</section>
+<!-- SETUP -->
+<section class="hidden space-y-5" id="setupScreen">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-4 shadow-xl flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2"><button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="go-home" type="button">← Jogos</button><span class="text-xs text-slate-400">Jogo selecionado:</span><span class="px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 text-xs font-black" id="setupGameBadge">🎭 Mímicos</span><button class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="open-online" id="setupOnlineAlways" type="button">📡 Sala online (TV / celulares)</button></div>
+<div class="hidden items-center gap-2" id="setupConceptModeRow">
+<span class="text-xs text-slate-400">Concept:</span>
+<button class="px-3 py-1.5 rounded-lg border text-xs font-extrabold bg-indigo-600 border-indigo-400 text-white" data-active="true" data-concept-setup-mode="team" type="button">⚔️ Equipes</button>
+<button class="px-3 py-1.5 rounded-lg border text-xs font-extrabold bg-slate-800 border-slate-700 text-slate-300" data-concept-setup-mode="coop" type="button">🤝 Cooperativo</button>
+</div>
+</div>
+<div class="space-y-5" id="mimicosSetupBlock">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-lg sm:text-xl font-extrabold text-white">1. Equipes participantes</h2>
+<p class="text-xs sm:text-sm text-slate-400">De 2 a 6 equipes. Nomes, modo e perfil ficam salvos neste aparelho.</p>
+</div>
+<button class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white shadow-md transition active:scale-95" data-action="add-team" id="btnAddTeam" type="button">+ Adicionar equipe</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="teamsConfigList"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+<h2 class="text-lg font-extrabold text-white">2. Modo, perfil e tabuleiro</h2>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Modo de jogo</label>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="modeSelector"></div>
+<p class="text-[11px] text-slate-400 mt-2" id="modeDescription"></p>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Perfil de balanceamento</label>
+<div class="grid grid-cols-3 gap-2" id="profileSelector"></div>
+<p class="text-[11px] text-slate-400 mt-2" id="profileDescription"></p>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tamanho base</label>
+<div class="grid grid-cols-3 gap-2" id="boardSizeSelector"></div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tempo por mímica</label>
+<div class="grid grid-cols-3 gap-2" id="timerDurationSelector"></div>
+</div>
+</div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+<h2 class="text-lg font-extrabold text-white">3. Bônus e conexão</h2>
+<label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/80 cursor-pointer">
+<div><div class="font-bold text-sm text-white">Pacote Pesado (+1 casa)</div><p class="text-xs text-slate-400 mt-0.5">Pacotes Difíceis valem mais.</p></div>
+<input checked="" class="mt-1 w-5 h-5 accent-indigo-500 rounded cursor-pointer" data-change="bonus" id="optBonusHeavy" type="checkbox"/>
+</label>
+<label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/80 cursor-pointer">
+<div><div class="font-bold text-sm text-white">Relâmpago (+1 casa)</div><p class="text-xs text-slate-400 mt-0.5">Acertar cedo dá bônus; pausas/zeradas anulam.</p></div>
+<input checked="" class="mt-1 w-5 h-5 accent-indigo-500 rounded cursor-pointer" data-change="bonus" id="optBonusSpeed" type="checkbox"/>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<button class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold text-white transition active:scale-95" data-action="open-online" type="button">📡 Modo Apresentador / TV</button>
+<button class="hidden py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold text-white transition active:scale-95" data-action="install-pwa" id="btnInstallPwa" type="button">⬇️ Instalar app</button>
+</div>
+<div class="text-[11px] text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3">
+<strong class="text-slate-200">Offline primeiro:</strong> CSS, ícones, palavras e service worker são locais. O modo online usa WebSocket para sinalização e WebRTC para o canal direto de estado.
+          </div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-simulation" type="button">📊 Simular perfis</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-tournament" type="button">🏆 Torneio</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="open-branding" type="button">🎨 Marca</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mbgx-card" id="mbgxThemesCard" hidden>
+  <h2 id="mbgxThemesTitle">🎯 Temas de palavras deste jogo</h2>
+  <p class="mbgx-sub" id="mbgxThemesHint"></p>
+  <div class="mbgx-row" id="mbgxPresets" role="group" aria-label="Combinações de temas"></div>
+  <div class="mbgx-row" id="mbgxPkgs" style="margin-top:12px" role="group" aria-label="Pacotes de palavras"></div>
+  <p class="mbgx-count" id="mbgxCount" aria-live="polite"></p>
+  <p class="mbgx-note" id="mbgxThemesNote" hidden></p>
+</div>
+<div class="hidden space-y-4" id="telSetupBlock">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-3">
+<h2 class="text-lg font-extrabold text-white">✏️ Como vocês vão jogar Telestrations?</h2>
+<p class="text-xs text-slate-400">Online: cada jogador entra com um celular (sala + código) e desenha na tela. Papel: o app sorteia palavras, controla o tempo e guia as passagens — os cadernos são de verdade.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="p-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-left text-white shadow-lg transition" data-action="tel-online-mode" type="button">
+<div class="text-2xl mb-1">📱</div><div class="font-black text-sm">Telestrations Online</div><p class="text-[11px] text-indigo-100 mt-1">Cada um no seu celular, desenhando na tela. Ideal: 3 a 8 pessoas.</p>
+</button>
+<button class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-white shadow-lg transition" data-action="tel-paper-mode" type="button">
+<div class="text-2xl mb-1">📓</div><div class="font-black text-sm">Modo Papel (sem celulares)</div><p class="text-[11px] text-slate-400 mt-1">Cadernos reais + app como sorteio de palavras, cronômetro e guia de passagem.</p>
+</button>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<button class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="open-online" type="button">📡 Abrir sala / entrar como jogador</button>
+</div>
+</div>
+</div>
+<button class="w-full py-4 px-6 rounded-2xl brand-gradient hover:brightness-110 text-white font-black text-base sm:text-lg tracking-wide shadow-xl brand-ring transition transform active:scale-[0.99] flex items-center justify-center gap-2" data-action="start-game" type="button">
+<span id="startGameIcon">🎲</span><span id="startGameLabel">COMEÇAR PARTIDA DE MODO BAGUNÇA</span>
+</button>
+</section>
+<!-- GAME -->
+<section class="hidden space-y-4" id="gameScreen">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-400">Turno:</span>
+<span class="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wide bg-blue-500/20 text-blue-300 border border-blue-500/40" id="currentTeamBadge">Equipe Azul</span>
+<span aria-live="polite" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300" id="phaseBadge" role="status">Aguardando os dados</span>
+<span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-[10px] font-bold text-indigo-200" id="viewRoleBadge">🖥️ Local</span>
+</div>
+<div class="text-xs text-slate-400 font-semibold">Rodada <span class="text-white font-bold" id="roundNumberDisplay">1</span> • Meta: Casa <span class="text-amber-400 font-bold" id="goalTileDisplay">36</span></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" id="scoreboardStrip"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start" id="gameGrid">
+<div class="lg:col-span-5 space-y-4" id="leftColumn">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg control-only">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">1. Os dois dados</h2>
+<span class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40" id="freeChoiceBanner">★ Escolha Livre</span>
+</div>
+<div class="hidden mb-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30" id="freeChoicePicker">
+<p class="text-xs text-amber-200 font-semibold mb-2">Escolha o pacote antes de rolar:</p>
+<div class="flex flex-wrap gap-1.5" id="freeChoiceButtons"></div>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-3">
+<div class="rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-slate-700 p-3.5 flex flex-col items-center justify-center text-center min-h-[120px] shadow-inner transition-all" id="diceCategoryBox">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Dado Pacote</span>
+<div class="text-3xl sm:text-4xl font-black text-white tracking-tight" id="diceCategoryFace">?</div>
+<div class="text-xs font-bold text-slate-400 mt-1" id="diceCategoryName">Role os dados</div>
+</div>
+<div class="rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-slate-700 p-3.5 flex flex-col items-center justify-center text-center min-h-[120px] shadow-inner transition-all" id="dicePointsBox">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Dado Casas</span>
+<div class="text-3xl sm:text-4xl font-black text-amber-400" id="dicePointsFace">?</div>
+<div class="text-xs font-medium text-slate-400 mt-1" id="dicePointsHint">1 a 6 casas</div>
+</div>
+</div>
+<button class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2" data-action="roll" id="btnRollDice" type="button"><span>🎲</span><span id="btnRollDiceText">ROLAR OS DOIS DADOS</span></button>
+</div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg presenter-only" id="secretCardPanel">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">2. Carta secreta do mímico</h2>
+<span class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300" id="cardCategoryTag">Pacote</span>
+</div>
+<div class="rounded-xl border border-dashed border-slate-700 bg-slate-800/30 p-6 text-center" id="cardEmptyState"><p class="text-xs sm:text-sm text-slate-400">Role os dados para sortear a palavra secreta.</p></div>
+<div class="hidden" id="cardHiddenState">
+<button class="w-full rounded-xl bg-gradient-to-br from-slate-800 to-slate-800/60 hover:from-slate-700 hover:to-slate-800 border-2 border-indigo-500/50 p-6 text-center transition active:scale-[0.99]" data-action="reveal" type="button">
+<div class="text-3xl mb-2">🙈</div><div class="font-extrabold text-sm sm:text-base text-white">TOQUE PARA REVELAR AO MÍMICO</div>
+<p class="text-xs text-slate-400 mt-1">Somente o apresentador deve olhar esta tela.</p>
+</button>
+</div>
+<div class="hidden space-y-3" id="cardRevealedState">
+<div class="rounded-xl bg-slate-950 border-2 border-indigo-500 p-5 text-center shadow-inner" id="wordDisplayBox">
+<div class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-2 bg-indigo-500/20 text-indigo-300" id="secretWordBadge">Ação</div>
+<div class="text-2xl sm:text-3xl font-black text-white tracking-tight break-words" id="secretWordText">PALAVRA</div>
+<div class="text-[11px] text-amber-300 font-semibold mt-2 hidden" id="secretWordBonusNote">⭐ Vale +1 casa bônus!</div>
+<div class="text-[11px] text-sky-300 font-semibold mt-2 hidden" id="hintBox"></div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95" data-action="hide" type="button">🙈 Ocultar</button>
+<button class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition active:scale-95" data-action="swap" id="btnSwapWord" type="button">🔄 Pular (3/3)</button>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-xs font-bold text-sky-200 transition active:scale-95" data-action="narrate" id="btnNarrate" type="button">🎧 Ouvir palavra no fone</button>
+</div>
+</div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3" id="timerPanel">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">3. Cronômetro e resultado</h2>
+<span class="text-[11px] font-semibold text-emerald-400 text-right" id="speedBonusIndicator">⚡ Bônus rápido</span>
+</div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-center">
+<div aria-live="off" class="text-4xl sm:text-5xl font-black tabular-nums text-emerald-400 tracking-tight" id="timerDisplay" role="timer">01:00</div>
+<div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-2.5" id="timerBarWrap"><div class="h-full bg-emerald-500 transition-all duration-200" id="timerProgressBar" style="width:100%"></div></div>
+</div>
+<div class="grid grid-cols-3 gap-2 control-only" id="timerControls">
+<button class="py-2.5 px-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs" data-action="timer-start" id="btnTimerStart" type="button">▶️ Iniciar</button>
+<button class="py-2.5 px-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-bold text-xs" data-action="timer-pause" id="btnTimerPause" type="button">⏸️ Pausar</button>
+<button class="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-xs" data-action="timer-reset" id="btnTimerReset" type="button">↺ Zerar</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 control-only">
+<button class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg transition active:scale-95" data-action="success" id="btnRoundSuccess" type="button">✅ ACERTOU!</button>
+<button class="py-3.5 px-4 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-black text-sm shadow-lg transition active:scale-95" data-action="fail" id="btnRoundFail" type="button">⏰ NÃO ACERTOU</button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3 tv-only" id="boardColumn">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div><h3 class="text-sm sm:text-base font-extrabold text-white">🗺️ Tabuleiro Oficial</h3><p class="text-xs text-slate-400">Largada (0) até a Chegada (<span id="boardGoalSubtitle">36</span>)</p></div>
+<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">Toque numa casa para ver a regra</span>
+</div>
+<div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3" id="boardRulesPanel">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300 mb-2">📜 Regras das casas</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]" id="boardRulesGrid"></div>
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 pt-1" id="boardGrid"></div>
+</div>
+</div>
+<div class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2" id="spectatorBar">
+<span class="text-xs font-bold text-slate-300">👀 Modo espectador — reaja sem interferir:</span>
+<div class="flex gap-2">
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm" data-action="reaction" data-emoji="👏" type="button">👏</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm" data-action="reaction" data-emoji="🔥" type="button">🔥</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm" data-action="reaction" data-emoji="😂" type="button">😂</button>
+<button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm" data-action="reaction" data-emoji="😮" type="button">😮</button>
+</div>
+</div>
+</section>
+<!-- CONCEPT -->
+<section class="hidden space-y-4" id="conceptScreen">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2"><button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="return-setup" type="button">⚙️ Nova partida</button><h2 class="text-sm sm:text-base font-black text-white">🧩 Concept — tabuleiro de ícones</h2></div>
+<div id="conceptHeaderInfo"></div>
+</div>
+<div class="text-[11px] text-slate-400">Escolha uma cor e um tipo de marca (pino ou cubo) e toque nos ícones. <strong class="text-slate-200">Verde</strong> = tema; outras cores = ideias complementares. Palpites são livres e falados; o apresentador só confirma ou nega.</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg space-y-3">
+<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap gap-1.5" id="conceptColorBar"></div>
+<div class="flex flex-wrap gap-1.5" id="conceptKindBar"></div>
+</div>
+<div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-1.5 sm:gap-2" id="conceptBoard"></div>
+</div>
+<div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg space-y-3">
+<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Placar e carta</h2>
+<div id="conceptSidebar"></div>
+</div>
+</div>
+</section>
+<!-- TELESTRATIONS -->
+<section class="hidden space-y-4" id="telScreen">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2"><button class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="return-setup" type="button">⚙️ Nova partida</button><h2 class="text-sm sm:text-base font-black text-white">✏️ Telestrations — telefone sem fio com desenho</h2></div>
+<div class="text-xs text-slate-400" id="telHeaderInfo"></div>
+</div>
+<div id="telFlow"></div>
+</section>
+<!-- VITÓRIA -->
+<section class="hidden space-y-3" id="patoScreen">
+<div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-900 p-3">
+<button class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200" data-action="go-home" type="button">← Jogos</button>
+<span class="text-xs text-slate-300" id="patoHeaderInfo">🦆 Nem a Pato</span>
+<button class="rounded-xl border border-emerald-400/50 bg-emerald-600 px-3 py-2 text-xs font-extrabold text-white" data-action="pato-online" type="button">📱 Conectar jogadores por QR</button>
+</div>
+<div id="patoStage"><div id="patoMount"></div></div>
+<div class="hidden max-w-3xl mx-auto w-full" id="patoOnlinePlayer"></div>
+</section>
+<section class="hidden" id="victoryScreen">
+<div class="bg-slate-900 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl max-w-2xl mx-auto space-y-6">
+<div class="text-6xl sm:text-7xl">🏆</div>
+<div><span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black uppercase tracking-widest">Vitória!</span>
+<h2 class="text-3xl sm:text-4xl font-black text-white mt-3" id="winnerTeamName">Equipe Campeã</h2>
+<p class="text-sm text-slate-300 mt-2" id="winnerSummaryText"></p>
+</div>
+<div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-left space-y-2" id="finalStandingsList"></div>
+<div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center pt-2">
+<button class="py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm" data-action="restart" type="button">🔄 Jogar novamente</button>
+<button class="py-3.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm" data-action="return-setup" type="button">⚙️ Nova configuração</button>
+<button class="py-3.5 px-6 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 font-bold text-sm" data-action="undo" id="btnUndoVictory" type="button">↩️ Desfazer</button>
+<button class="py-3.5 px-6 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 font-bold text-sm" data-action="export-image" type="button">🖼️ Exportar placar</button>
+<button class="py-3.5 px-6 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-200 font-bold text-sm" id="btnShareResult" type="button">📤 Compartilhar</button>
+<button class="py-3.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm" data-action="go-home" type="button">🏠 Voltar ao início</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="max-w-6xl w-full mx-auto px-4 pb-6 text-center text-[11px] text-slate-400" id="brandFooter">Modo Bagunça • 6 jogos • Offline</footer>
+<div class="fixed inset-0 pointer-events-none z-40 overflow-hidden" id="reactionLayer"></div>
+<div aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-slate-600 text-white px-4 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-bold" id="toastNotification" role="status"></div>
+<input class="hidden" aria-label="Arquivo CSV ou JSON de palavras" id="fileInput" type="file"/>
+<video class="hidden fixed bottom-4 right-4 z-50 w-56 h-44 rounded-2xl border-2 border-indigo-500 object-cover shadow-2xl" id="cameraVideo" muted="" playsinline=""></video>
+<!-- MODAIS -->
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="toolsModal">
+<div aria-labelledby="toolsModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4" id="toolsModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between"><h3 class="text-lg font-black text-white" id="toolsModalTitle">🧰 Ferramentas do Modo Bagunça</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="toolsModal" type="button">✕</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="save-json" type="button">💾 Salvar partida em JSON</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="load-json" type="button">📂 Carregar partida JSON</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="export-image" type="button">🖼️ Exportar placar como PNG</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-packages" type="button">📚 Editor de pacotes</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-history" type="button">🏅 Histórico e ranking</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="go-home" type="button">🏠 Voltar à escolha de jogos</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-simulation" type="button">📊 Simulação Monte Carlo</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-tournament" type="button">🏆 Torneio</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-branding" type="button">🎨 Marca / white-label</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="open-online" type="button">📡 Sala online + QR</button>
+<button class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-bold text-white" data-action="install-pwa" type="button">⬇️ Instalar PWA</button>
+</div>
+<p class="text-[11px] text-slate-400">Atalhos: <strong>R</strong> rolar • <strong>V</strong> revelar/ocultar • <strong>Espaço</strong> timer • <strong>U</strong> desfazer • <strong>Esc</strong> fechar modal.</p>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="packagesModal">
+<div aria-labelledby="packagesModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl" id="packagesModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800"><div><h3 class="text-lg font-black text-white" id="packagesModalTitle">📚 Editor de pacotes</h3><p class="text-xs text-slate-400">Categorias próprias, dificuldade, dicas, CSV/JSON e pacotes premium demo.</p></div><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="packagesModal" type="button">✕</button></div>
+<div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+<div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2" id="packagesStats"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Categorias</h4>
+<div class="space-y-1.5 max-h-52 overflow-y-auto" id="packageList"></div>
+<div class="flex gap-2"><input class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="newPackageName" maxlength="40" placeholder="Nome do novo pacote" type="text"/><button class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="add-package" type="button">+ Criar</button></div>
+</div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Editar palavras</h4>
+<select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="packageEditorSelect"></select>
+<p class="text-[11px] text-slate-400">Uma por linha: <code>palavra | facil/medio/dificil | dica opcional</code></p>
+<textarea class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono" id="packageWordsEditor" placeholder="Escalar montanha | medio | Esporte com cordas" rows="7"></textarea>
+<button class="w-full px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="save-package-words" type="button">Salvar palavras deste pacote</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Importar CSV</h4>
+<textarea class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono" id="importCSVText" placeholder="categoria,palavra,dificuldade,dica
+A,Pular corda,facil,Brincadeira" rows="3"></textarea>
+<div class="flex flex-wrap gap-2"><button class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="import-csv" type="button">Importar texto CSV</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="pick-csv" type="button">📂 Arquivo CSV</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="export-csv" type="button">⬇️ Exportar CSV</button></div>
+</div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">JSON e pacotes premium</h4>
+<textarea class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono" id="importJSONText" placeholder='{"packages":[...]}' rows="3"></textarea>
+<div class="flex flex-wrap gap-2"><button class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="import-packages-json" type="button">Importar JSON</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="pick-packages-json" type="button">📂 Arquivo JSON</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="export-packages-json" type="button">⬇️ Exportar JSON</button></div>
+<div class="pt-2 border-t border-slate-800" id="premiumSection"></div>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs text-emerald-400 font-semibold" id="csvFeedback"></span><button class="px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300" data-action="reset-packages" type="button">Restaurar padrão</button></div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="historyModal">
+<div aria-labelledby="historyModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl" id="historyModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800"><h3 class="text-lg font-black text-white" id="historyModalTitle">🏅 Histórico, ranking e MVP</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="historyModal" type="button">✕</button></div>
+<div class="p-4 sm:p-5 overflow-y-auto space-y-4"><div class="bg-slate-950 border border-slate-800 rounded-xl p-3" id="historyRanking"></div><div class="space-y-2" id="historyMatches"></div></div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="simulationModal">
+<div aria-labelledby="simulationModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4" id="simulationModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between"><h3 class="text-lg font-black text-white" id="simulationModalTitle">📊 Simulação Monte Carlo</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="simulationModal" type="button">✕</button></div>
+<p class="text-xs text-slate-400">Roda milhares de partidas simuladas para comparar perfis, distribuição de vitórias, rodadas médias e eventos especiais.</p>
+<div class="grid grid-cols-2 gap-2"><select class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="simProfile"><option value="justo">Justo</option><option value="caotico">Caótico</option><option value="maratona">Maratona</option></select><select class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="simGames"><option value="300">300 partidas</option><option selected="" value="800">800 partidas</option><option value="1500">1500 partidas</option></select></div>
+<button class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-extrabold text-white" data-action="run-simulation" type="button">▶️ Simular</button>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300" id="simResults">Escolha um perfil e execute a simulação.</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="tournamentModal">
+<div aria-labelledby="tournamentModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl" id="tournamentModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800"><h3 class="text-lg font-black text-white" id="tournamentModalTitle">🏆 Torneio (round-robin)</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="tournamentModal" type="button">✕</button></div>
+<div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+<div class="flex flex-col sm:flex-row gap-2"><input class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="tournamentName" maxlength="40" type="text" value="Copa Mímicos"/><button class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="create-tournament" type="button">Gerar confrontos</button></div>
+<div class="hidden p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-sm font-black text-amber-200" id="tournamentChampion"></div>
+<div class="space-y-2" id="tournamentMatches"></div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3" id="tournamentStandings"></div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="brandingModal">
+<div aria-labelledby="brandingModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4" id="brandingModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between"><h3 class="text-lg font-black text-white" id="brandingModalTitle">🎨 Marca / white-label</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="brandingModal" type="button">✕</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+<label class="space-y-1"><span class="font-bold text-slate-300">Nome</span><input class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" id="brandName" maxlength="40" type="text"/></label>
+<label class="space-y-1"><span class="font-bold text-slate-300">Nome curto</span><input class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" id="brandShort" maxlength="20" type="text"/></label>
+<label class="space-y-1"><span class="font-bold text-slate-300">Logo/emoji</span><input class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" id="brandLogo" maxlength="4" type="text"/></label>
+<label class="space-y-1"><span class="font-bold text-slate-300">Rodapé</span><input class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" id="brandFooterInput" maxlength="80" type="text"/></label>
+<label class="space-y-1"><span class="font-bold text-slate-300">Cor inicial</span><input class="w-full h-10 bg-slate-950 border border-slate-700 rounded-lg px-2" id="brandFrom" type="color"/></label>
+<label class="space-y-1"><span class="font-bold text-slate-300">Cor final</span><input class="w-full h-10 bg-slate-950 border border-slate-700 rounded-lg px-2" id="brandTo" type="color"/></label>
+</div>
+<div class="p-4 rounded-xl brand-gradient text-white font-black text-center" id="brandPreview"></div>
+<div class="flex flex-wrap gap-2"><button class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="apply-branding" type="button">Aplicar marca</button><button class="px-4 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-extrabold text-amber-200" data-action="unlock-premium" type="button">🔓 Desbloquear pacotes premium demo</button><button class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="reset-branding" type="button">Restaurar</button></div>
+<p class="text-[11px] text-slate-400">Protótipo white-label: sem pagamento real; os pacotes premium são demos locais desbloqueáveis para eventos e escolas.</p>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="onlineModal">
+<div aria-labelledby="onlineModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl" id="onlineModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800"><div><h3 class="text-lg font-black text-white" id="onlineModalTitle">📡 Modo Apresentador / TV</h3><p class="text-xs text-slate-400">A TV nunca recebe a palavra secreta; o celular do mímico sim.</p></div><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="onlineModal" type="button">✕</button></div>
+<div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300" id="onlineStatusText">⚪ Não conectado. Crie uma sala na TV ou entre com um código no celular.</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Criar sala</h4>
+<select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="onlineRole"><option value="tv">🖥️ Sou a TV / projetor</option><option value="presenter">📱 Sou o apresentador</option><option value="player">🎮 Sou jogador (Telestrations / Nem a Pato)</option><option value="spectator">👀 Sou espectador</option></select>
+<button class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="online-create" type="button">Criar sala + gerar QR</button>
+</div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+<h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Entrar com código</h4>
+<input class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs font-black tracking-widest text-white uppercase" id="onlineJoinCode" maxlength="5" placeholder="EX: A7K2M" type="text"/>
+<div class="flex gap-2"><button class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white" data-action="online-join" type="button">Entrar</button><button class="px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="scan-qr" id="btnScanQr" type="button">📷 Ler QR</button></div>
+</div>
+</div>
+<div class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3" id="onlineRoomArea">
+<div class="bg-white rounded-2xl p-3 flex flex-col items-center justify-center"><img alt="QR da sala" class="w-44 h-44" id="onlineQr" src="/assets/images/ef1955ae757c8b96.gif"/><p class="text-slate-900 font-black text-lg mt-2">Sala <span id="onlineRoomCode">—</span></p><p class="text-[10px] text-slate-600 break-all text-center mt-1" id="onlineJoinUrl"></p></div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2 text-xs"><div><strong class="text-slate-200">Papel:</strong> <span id="onlineRoleLabel">—</span></div><div><strong class="text-slate-200">WebRTC:</strong> <span id="onlineWebRtc">—</span></div><div><strong class="text-slate-200">Participantes:</strong></div><div class="space-y-1" id="onlinePresence"></div><button class="w-full py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold" data-action="online-leave" type="button">Sair da sala</button></div>
+</div>
+<div class="flex flex-wrap gap-2"><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="view-role" data-role="single" type="button">🖥️ Visão local</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="view-role" data-role="tv" type="button">📺 Visão TV</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="view-role" data-role="presenter" type="button">📱 Visão apresentador</button><button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200" data-action="view-role" data-role="spectator" type="button">👀 Visão espectador</button></div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="telPaperModal">
+<div aria-labelledby="telPaperModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4" id="telPaperModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between"><h3 class="text-lg font-black text-white" id="telPaperModalTitle">📓 Telestrations — Modo Papel</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="telPaperModal" type="button">✕</button></div>
+<p class="text-xs text-slate-400">Sem celulares: cada jogador usa um caderno/bloco real. Use o botão abaixo para sortear a palavra secreta e siga o roteiro de passagens.</p>
+<div class="bg-slate-950 border border-indigo-500/40 rounded-xl p-5 text-center">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300 mb-1">Palavra secreta sorteada</div>
+<div class="text-3xl font-black text-white" id="telPaperWord">—</div>
+<div class="text-[11px] text-slate-500 mt-1">Mostre só para quem vai desenhar (ou combine que todos escrevem a mesma).</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white" data-action="tel-paper-word" type="button">🎲 Sortear outra palavra</button>
+<button class="px-4 py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-xs font-extrabold text-emerald-200" data-action="tel-paper-timer" type="button">▶️ Iniciar 45s</button>
+<span class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm font-black tabular-nums text-emerald-400" id="telPaperTimer">00:45</span>
+</div>
+<div class="text-[11px] text-slate-300 leading-relaxed bg-slate-950 border border-slate-800 rounded-xl p-3">
+<strong class="text-white">Roteiro:</strong> 1) Cada um escreve a palavra na 1ª página. 2) Desenhem (45s). 3) Passem o caderno para a esquerda. 4) Cada um escreve um palpite olhando só o último desenho. 5) Passem de novo e o próximo desenha o que leu. 6) Repitam até o caderno voltar ao dono e leiam a cadeia em voz alta. Pontuação: +1 para quem acertou + 1 para quem desenhou o que gerou o acerto.
+      </div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="rulesModal">
+<div aria-labelledby="rulesModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl" id="rulesModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800"><h3 class="text-lg font-black text-white" id="rulesModalTitle">📖 Manual — Modo Bagunça</h3><button class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold" data-action="close-modal" data-modal="rulesModal" type="button">✕</button></div>
+<div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+<div><h4 class="font-extrabold text-white text-sm mb-1">1. Objetivo</h4><p>Role o Dado Pacote e o Dado Casas, revele a palavra apenas ao mímico e acerte dentro do tempo para avançar. Vence quem alcançar a Casa Final.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">2. Conduta e pulos</h4><p>Gestos e encenação são permitidos; falar, soletrar, escrever no ar e apontar objetos reais não. Cada equipe tem 3 pulos por rodada. Dicas aparecem somente nos modos que permitem.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">3. Casas especiais</h4><p><strong>Impulso, Armadilha, Duelo 30s, Escolha Livre e Cansaço</strong> mudam conforme o perfil. O duelo tem cronômetro embutido; pausar/zerar o timer anula o Bônus Relâmpago.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">4. Modos e perfis</h4><p><strong>Infantil, Educacional, Corporativo e Sem cronômetro</strong> ajustam tempo, dicas, pacotes e penalidades. <strong>Justo, Caótico e Maratona</strong> alteram densidade de casas, dados e bônus; use a simulação Monte Carlo para comparar.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">5. Apresentador / TV e online</h4><p>A TV cria a sala e mostra o QR; o celular entra como apresentador. O servidor WebSocket sincroniza e remove <code>currentWord</code> antes de enviar à TV. WebRTC cria um canal direto de dados quando disponível. Espectadores recebem estado sanitizado e podem enviar reações.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">6. 🧩 Concept</h4><p>Um jogador (ou dupla) sorteia uma carta secreta e monta pistas no tabuleiro de 60 ícones: <strong>pino verde</strong> na ideia central e <strong>cubos</strong> (verde ou outras cores) nos detalhes. Cores diferentes formam grupos de ideias distintos. Os demais falam palpites livres; o dador só pode balançar a cabeça. Acertou: <strong>+2</strong> pontos para a equipe da vez (ou para todos, no modo cooperativo), com bônus de +1 para pacote difícil e +1 relâmpago. Passou: ninguém pontua. Meta padrão: 12 pontos (ou 12 cartões no cooperativo).</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">7. ✏️ Telestrations</h4><p>Cada jogador recebe uma palavra secreta e um caderno. <strong>Desenhe → passe → escreva um palpite → passe → desenhe o que leu…</strong> até o caderno voltar ao dono. Proibido letras, números e setas. No fim, o grupo lê a cadeia em voz alta. Pontos: <strong>+1</strong> para quem acertou o palpite e <strong>+1</strong> para quem fez o desenho que gerou o acerto (desligável no lobby). Funciona com celulares (canvas) ou no <strong>modo papel</strong>.</p></div>
+<div><h4 class="font-extrabold text-white text-sm mb-1">8. Produto</h4><p>PWA instalável com service worker e wake lock; salvar/carregar JSON; exportar placar em PNG; editor de pacotes CSV/JSON com dificuldade e dicas; narração via Web Speech API; histórico, ranking, MVP, torneio e marca white-label.</p></div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" id="turnResultModal">
+<div aria-labelledby="turnModalTitle" aria-modal="true" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4" id="turnModalPanel" role="dialog" tabindex="-1">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl font-black" id="turnModalIcon">✅</div><div><h3 class="text-lg font-black text-white" id="turnModalTitle">Resultado</h3><p class="text-xs text-slate-400" id="turnModalSubtitle"></p></div></div>
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-200 space-y-2" id="turnModalBody"></div>
+<div class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5" id="stealSection"><div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">⚡ Roubo de equipe</div><p class="text-xs text-slate-300">Premie quantas equipes quiser com +1 casa.</p><div class="flex flex-wrap gap-2" id="stealTeamsButtons"></div></div>
+<div class="hidden bg-purple-500/10 border border-purple-500/30 rounded-xl p-3.5 space-y-3" id="duelSection"><div class="text-xs font-extrabold uppercase tracking-wider text-purple-300">⚔️ Casa de Duelo</div><div class="flex items-center justify-between gap-2 bg-slate-950/60 border border-purple-500/20 rounded-lg p-2"><div><div class="text-[11px] font-bold text-purple-200">⏱️ Cronômetro</div><div class="text-xl font-black tabular-nums text-purple-300" id="duelTimerDisplay">00:30</div></div><button class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-extrabold text-white" data-action="start-duel-timer" id="btnStartDuelTimer" type="button">▶️ Iniciar 30s</button></div><select class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" id="duelOpponentSelect"></select><div class="grid grid-cols-2 gap-2"><button class="py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white" data-action="duel" data-win="true" type="button">🏆 Equipe da vez</button><button class="py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-extrabold text-white" data-action="duel" data-win="false" type="button">🛡️ Adversário</button></div></div>
+<div class="hidden bg-sky-500/10 border border-sky-500/30 rounded-xl p-3.5 space-y-2.5" id="skipChoiceSection"><div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">⏸️ Casa de Cansaço</div><p class="text-xs text-slate-300">Perda o próximo turno ou pague casas para continuar.</p><div class="grid grid-cols-2 gap-2"><button class="py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-extrabold text-white" data-action="skip" data-skip="true" type="button">⏸️ Perder turno</button><button class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-amber-300" data-action="skip" data-skip="false" id="btnPaySkipHouses" type="button">💰 Recuar casas</button></div></div>
+<button class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm" data-action="next-turn" id="btnConfirmNextTurn" type="button">Próxima equipe ➡️</button>
+</div>
+</div>
+<script defer src="/assets/js/01-core-engine.v25-5872e7e999.js"></script>
+<script defer src="/assets/js/02-layout.v25-d61fcda124.js"></script>
+
+<script defer src="/assets/js/03-board-ui.v25-76af1bf0a9.js"></script>
+<script defer src="/assets/js/04-online-accessibility-sync.v25-6bdf3215a8.js"></script>
+
+<script defer id="mbgx-v4" src="/assets/js/05-confirm-actions.v25-9d95a7f27d.js"></script>
+<script defer id="mbg-v7" src="/assets/js/06-mobile-ui-v4.v25-8b37686f7d.js"></script>
+<script defer id="mbg-v8" src="/assets/js/07-mobile-ui-v7.v25-4b0209c213.js"></script>
+<script defer id="mbg-v9" src="/assets/js/08-online-room.v25-835681a90a.js"></script>
+<script defer id="mbg-v92" src="/assets/js/09-game-presets.v25-8dc23037d7.js"></script>
+
+<script defer src="/assets/js/10-pwa-update.v25-3231cbb9cc.js"></script>
+<script defer src="/assets/js/11-board-art.v25-f1cba6f876.js"></script>
+<script defer src="/assets/js/12-round-fixes.v25-8ce93dbef4.js"></script>
+<script defer id="md-jogo-v21" src="/assets/js/13-herd-game.v25-fdd5fa0401.js"></script>
+
+<script defer src="/assets/js/14-pato-online-ui.v25-a2c82393e7.js"></script>
+</body>
+</html>
